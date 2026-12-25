@@ -106,6 +106,8 @@ npm test
 ├── tests/metrics.test.js   15 条测试
 ├── data/samples.json       三个自造示例客户
 ├── docs/
+│   ├── 设计稿-手绘-1.jpg     当堂手绘稿照片（第一页）
+│   ├── 设计稿-手绘-2.jpg     当堂手绘稿照片（第二页）
 │   ├── 设计稿.html          设计稿（手绘前的线框，另有 .png / .pdf）
 │   └── screenshots/        运行截图
 ├── 报告.md                 期末大作业报告
