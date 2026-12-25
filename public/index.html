@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>客户风险体检报告生成器</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>客户风险体检报告生成器</h1>
+    <p class="lead">规则算指标 · 模型写解释 · 数字可复算</p>
+  </div>
+</header>
+
+<main class="wrap layout">
+  <section class="card form-card">
+    <h2>客户资料</h2>
+    <p class="hint">数字都按「元」填。没有的项目填 0。</p>
+    <form id="form">
+      <label>月收入（税后）
+        <input name="income" type="number" min="0" step="100" value="12000" required>
+      </label>
+      <label>现有每月还款
+        <input name="debt" type="number" min="0" step="100" value="2000" required>
+      </label>
+      <label>本次申请月供
+        <input name="newPayment" type="number" min="0" step="100" value="3000" required>
+      </label>
+      <label>可变现流动资产
+        <input name="liquid" type="number" min="0" step="1000" value="30000" required>
+      </label>
+      <label>近 24 个月逾期次数
+        <input name="overdue24" type="number" min="0" step="1" value="0" required>
+      </label>
+      <label>近 3 个月征信查询次数
+        <input name="inquiries3" type="number" min="0" step="1" value="2" required>
+      </label>
+      <div class="actions">
+        <button type="submit" id="submit">生成体检报告</button>
+        <button type="button" class="ghost" id="fill-sample">填示例数据</button>
+      </div>
+      <p class="error" id="error" hidden></p>
+    </form>
+  </section>
+
+  <section class="card result-card" id="result" hidden>
+    <div class="result-head">
+      <div>
+        <p class="label">风险等级</p>
+        <p class="level" id="level">—</p>
+      </div>
+      <div class="score-box">
+        <p class="label">综合分</p>
+        <p class="score" id="score">—</p>
+      </div>
+    </div>
+
+    <div class="grid" id="metrics"></div>
+
+    <p class="cap" id="cap"></p>
+
+    <div class="notes" id="notes" hidden>
+      <h3>规则提示</h3>
+      <ul id="note-list"></ul>
+    </div>
+
+    <div class="narrative" id="narrative">
+      <h3>模型解读</h3>
+      <p class="status" id="model-status"></p>
+      <pre id="narrative-text"></pre>
+    </div>
+
+    <p class="disclaimer">
+      本页面是课程练习：阈值是教学设定，不是监管标准，也不构成授信建议。所有数字由规则算出，模型只负责解释。
+    </p>
+  </section>
+
+  <section class="card placeholder" id="placeholder">
+    <h2>说明</h2>
+    <p>左边填六项资料，点「生成体检报告」。</p>
+    <p>四个指标（负债收入比、应急金月数、逾期、征信查询）由程序算，谁都能复算；<br>大模型只把这些算好的数字写成一段中文说明，不允许自己算数。</p>
+    <p class="tip">没配 <code>DEEPSEEK_API_KEY</code> 时，页面只显示规则结果，并明确告诉你模型没接入。</p>
+  </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>

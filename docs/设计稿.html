@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>设计稿 · 客户风险体检报告生成器</title>
+<style>
+  @page { size: A4; margin: 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+         color: #111; margin: 0; padding: 18px; line-height: 1.55; font-size: 13px; }
+  h1 { font-size: 20px; margin: 0 0 2px; }
+  .meta { color: #555; font-size: 12px; margin-bottom: 14px; }
+  h2 { font-size: 14px; margin: 20px 0 8px; padding-bottom: 4px; border-bottom: 1px solid #999; }
+  .row { display: flex; gap: 16px; align-items: flex-start; }
+  .frame { flex: 1; border: 1.5px solid #333; border-radius: 6px; padding: 10px; }
+  .frame .bar { height: 22px; background: #e9e9e9; border: 1px solid #bbb; border-radius: 3px; margin-bottom: 8px;
+                font-size: 11px; color: #444; padding: 3px 6px; }
+  .cols { display: flex; gap: 10px; }
+  .col { flex: 1; }
+  .box { border: 1px solid #666; border-radius: 4px; padding: 6px; margin-bottom: 6px; font-size: 11px; color: #333; background: #fafafa; }
+  .box.small { padding: 4px 6px; }
+  .btn { border: 1px solid #333; border-radius: 3px; text-align: center; padding: 4px; font-size: 11px; background: #e6eef7; }
+  .tag { display: inline-block; border: 1px solid #888; border-radius: 10px; padding: 0 6px; font-size: 10px; color: #555; }
+  ul { margin: 4px 0 4px 18px; padding: 0; font-size: 12px; }
+  li { margin: 2px 0; }
+  ol { margin: 4px 0 4px 18px; padding: 0; font-size: 12px; }
+  .note { color: #555; font-size: 12px; }
+  .corner { float: right; border: 1px solid #999; padding: 6px 10px; font-size: 11px; color: #555; margin-left: 12px; }
+  .flow { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11px; }
+  .node { border: 1px solid #666; border-radius: 4px; padding: 4px 8px; background: #fafafa; }
+  .arrow { color: #666; }
+  .foot { margin-top: 16px; color: #777; font-size: 11px; }
+</style>
+</head>
+<body>
+
+<div class="corner">组号：＿＿　姓名：＿＿＿＿＿　学号：＿＿＿＿＿＿＿＿</div>
+<h1>设计稿 · 客户风险体检报告生成器</h1>
+<p class="meta">方向 ① 客户与风险 ｜ 网页应用 ｜ 规则算指标、大模型写解释</p>
+
+<h2>一、整体流程</h2>
+<div class="flow">
+  <span class="node">客户填 6 项资料</span><span class="arrow">→</span>
+  <span class="node">规则计算（DSR / 应急金 / 逾期 / 查询）</span><span class="arrow">→</span>
+  <span class="node">判 A/B/C/D 档</span><span class="arrow">→</span>
+  <span class="node">把算好的数字交给大模型写说明</span><span class="arrow">→</span>
+  <span class="node">页面输出：指标卡 + 规则提示 + 模型解读</span>
+</div>
+
+<h2>二、第一屏：首页（输入）</h2>
+<div class="row">
+  <div class="frame">
+    <div class="bar">客户风险体检报告生成器 ｜ 规则算指标 · 模型写解释 · 数字可复算</div>
+    <div class="cols">
+      <div class="col" style="flex:0 0 45%">
+        <div class="box"><b>客户资料</b><br>数字都按「元」填，没有的填 0</div>
+        <div class="box small">月收入（税后）　［____________］</div>
+        <div class="box small">现有每月还款　　［____________］</div>
+        <div class="box small">本次申请月供　　［____________］</div>
+        <div class="box small">可变现流动资产　［____________］</div>
+        <div class="box small">近 24 个月逾期　［____________］</div>
+        <div class="box small">近 3 个月查询　　［____________］</div>
+        <div class="cols">
+          <div class="btn" style="flex:1">生成体检报告</div>
+          <div class="btn" style="flex:0 0 45%">填示例数据</div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="box"><b>说明区</b><br>左边填六项，点「生成体检报告」</div>
+        <div class="box">四个指标由程序算，谁都能复算；
+          大模型只把算好的数字写成中文说明，不允许自己算数</div>
+        <div class="box">没配密钥时：只显示规则结果，并写明「模型未接入」</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2>三、第二屏：结果页（输出）</h2>
+<div class="row">
+  <div class="frame">
+    <div class="bar">结果页</div>
+    <div class="cols">
+      <div class="col" style="flex:0 0 38%">
+        <div class="box small">客户资料（保持左侧可见）</div>
+        <div class="box small">生成体检报告（可再点）</div>
+      </div>
+      <div class="col">
+        <div class="cols">
+          <div class="col"><div class="box"><b>风险等级</b><br><big>B · 中低风险</big></div></div>
+          <div class="col"><div class="box" style="text-align:right"><b>综合分</b><br><big>4</big></div></div>
+        </div>
+        <div class="cols">
+          <div class="col"><div class="box"><b>负债收入比</b><br>41.7%<br>档位：中</div></div>
+          <div class="col"><div class="box"><b>应急金覆盖</b><br>6.0 个月<br>档位：充足</div></div>
+          <div class="col"><div class="box"><b>逾期</b><br>1 次<br>档位：偶有逾期</div></div>
+          <div class="col"><div class="box"><b>近 3 月查询</b><br>7 次<br>档位：密集</div></div>
+        </div>
+        <div class="box">按 40% 负债收入比反推，本次月供上限 <b>2800 元</b>，申请的 3000 元已超出</div>
+        <div class="box"><b>规则提示</b>
+          <ul><li>月供超过上限，建议下调金额或延长期限</li><li>查询偏多，可能是多头借贷信号</li></ul>
+        </div>
+        <div class="box"><b>模型解读</b> <span class="tag">deepseek-flash</span><br>
+          判断：……／风险点：……／建议：……（≤300 字，数字只能引用上面算好的）</div>
+        <div class="box small" style="color:#666">免责声明：课程练习，阈值是教学设定，不构成授信建议</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2>四、交互与边界</h2>
+<ol>
+  <li>输入校验：月收入必须大于 0，其余不能为负；不合法时在表单下方红字提示，不进入计算。</li>
+  <li>点「生成体检报告」后按钮变灰、文字变「正在生成…」，避免重复提交。</li>
+  <li>模型超时（25 秒）或接口报错：只显示规则结果，解读区写清「模型未接入：原因」。</li>
+  <li>页面不存任何数据，刷新即丢；不落库、不写日志。</li>
+  <li>免责声明常驻页面底部：不构成授信建议。</li>
+</ol>
+
+<p class="foot">此页用来誊到手绘设计稿上：按「整体流程 → 第一屏 → 第二屏 → 交互与边界」四块画，线条画直、字写清即可。</p>
+
+</body>
+</html>

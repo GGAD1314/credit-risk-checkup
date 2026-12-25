@@ -1,0 +1,15 @@
+{
+  "name": "credit-risk-checkup",
+  "version": "1.0.0",
+  "description": "客户风险体检报告生成器：规则算指标，大模型写解释",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

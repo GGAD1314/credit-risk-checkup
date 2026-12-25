@@ -1,0 +1,17 @@
+# 密钥：只从环境变量读，任何情况下都不进仓库
+.env
+.env.local
+.env.*.local
+
+# 依赖（本项目运行时零依赖，装了开发工具也不入库）
+node_modules/
+
+# 运行时产物与日志
+*.log
+npm-debug.log*
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
